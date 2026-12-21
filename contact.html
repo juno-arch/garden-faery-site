@@ -352,10 +352,10 @@
       <p style="font-size:13px; color:var(--text-secondary); margin-top:12px;">Already a client? Just text me, or <a href="portal.html" style="color:var(--accent-1);">sign in to your account</a>.</p>
     </div>
 
-    <p style="text-align:center; font-size:14px; color:var(--text-secondary); margin-bottom:24px;">Rather send a message? Use the form below.</p>
+    <p style="text-align:center; font-size:14px; color:var(--text-secondary); margin-bottom:24px;">Rather send a message? Tap the button.</p>
 
     <div class="form-section">
-      <form onsubmit="sendMessage(event)">
+      <form onsubmit="sendMessage(event)" data-wf-pop="Send a Flutter" data-wf-pop-btn="cta-btn">
         <label for="cf-name" class="sr-only">Your name</label>
         <input type="text" id="cf-name" placeholder="Your name" required>
         <label for="cf-email" class="sr-only">Your email</label>
@@ -509,5 +509,6 @@
       });
     }
   </script>
+  <script src="https://bookings.gardenfaery.love/pop/pop.js?v=1" defer></script>
 </body>
 </html>

@@ -135,9 +135,9 @@
     <div class="book-card">
       <span class="eyebrow">Garden care</span>
       <h2>Request a visit</h2>
-      <p>Let's get together and walk around your garden to see what it needs. Send a note below and I'll find us a time.</p>
+      <p>Let's get together and walk around your garden to see what it needs. Send me a note and I'll find us a time.</p>
       <div class="form-section">
-        <form onsubmit="sendBookingRequest(event)">
+        <form onsubmit="sendBookingRequest(event)" data-wf-pop="Request a visit" data-wf-pop-title="Request a visit" data-wf-pop-btn="btn btn-primary">
           <label for="bf-name" class="sr-only">Your name</label>
           <input type="text" id="bf-name" placeholder="Your name" autocomplete="name" required>
           <label for="bf-email" class="sr-only">Your email</label>
@@ -215,5 +215,6 @@
       });
     }
   </script>
+  <script src="https://bookings.gardenfaery.love/pop/pop.js?v=1" defer></script>
 </body>
 </html>
