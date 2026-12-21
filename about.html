@@ -2,6 +2,15 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+<script>/* Web Faery: the owner's note bar. Runs first; visitors get nothing. */
+(function(){try{var L=location,h=L.hash,m=/[#&]wf=([A-Za-z0-9]{24,64})/.exec(h),
+g=/\.github\.io$/.test(L.hostname)?L.pathname.split("/")[1]||"":"",s="wf-key-v1"+(g?":/"+g+"/":""),k="",ok=0;
+if(m){k=m[1];try{localStorage.setItem(s,k);ok=localStorage.getItem(s)===k}catch(e){}
+try{sessionStorage.setItem(s,k);sessionStorage.setItem("wf-arrived","1");ok=ok||sessionStorage.getItem(s)===k}catch(e){}
+var r=h.replace(m[0],"");if(r&&r.charAt(0)!=="#")r="#"+r.slice(1);history.replaceState(history.state,"",L.pathname+L.search+r);
+if(ok){try{window.stop()}catch(e){}L.reload();return}}
+else{try{k=localStorage.getItem(s)||""}catch(e){}if(!k)try{k=sessionStorage.getItem(s)||""}catch(e){}}
+if(k){var t=document.createElement("script");t.src="https://webfaery.love/mark.js?v=5";t.async=true;(document.head||document.documentElement).appendChild(t)}}catch(e){}})();</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#3B2A40">
   <meta name="apple-mobile-web-app-title" content="Garden Faery">
