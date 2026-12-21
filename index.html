@@ -826,8 +826,7 @@
       });
     }
 
-    // Contact form - posts to our PocketBase proxy, which holds the
-    // Web3Forms key server-side (same handler contact.html uses).
+    // Contact form: posts to our own server, which emails it on and sends the visitor a "we got it" email
     function sendMessage(e) {
       e.preventDefault();
       var name = document.getElementById('cf-name').value;
@@ -838,10 +837,11 @@
       var note = document.querySelector('.form-note');
       btn.textContent = 'Sending...';
       btn.disabled = true;
-      fetch('https://bookings.gardenfaery.love/api/contact-submit', {
+      fetch('https://bookings.gardenfaery.love/api/webfaery/contact/garden-faery', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          kind: 'contact',
           name: name,
           email: email,
           phone: phone,
@@ -851,7 +851,7 @@
         if (!r.ok) throw new Error('Server error');
         return r.json();
       }).then(function(data) {
-        if (data.status === 'sent') {
+        if (data.ok === true) {
           btn.textContent = 'Flutter Sent!';
           note.textContent = "Flutter sent! I'll get back to you quick.";
           note.style.color = 'var(--rose)';
