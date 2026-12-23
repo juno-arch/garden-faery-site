@@ -146,7 +146,7 @@ if(k){var t=document.createElement("script");t.src="https://webfaery.love/mark.j
       <h2>Request a visit</h2>
       <p>Let's get together and walk around your garden to see what it needs. Send me a note and I'll find us a time.</p>
       <div class="form-section">
-        <form onsubmit="sendBookingRequest(event)" data-wf-pop="Request a visit" data-wf-pop-title="Request a visit" data-wf-pop-btn="btn btn-primary">
+        <form onsubmit="sendBookingRequest(event)" data-wf-check data-wf-pop="Request a visit" data-wf-pop-title="Request a visit" data-wf-pop-btn="btn btn-primary">
           <label for="bf-name" class="sr-only">Your name</label>
           <input type="text" id="bf-name" placeholder="Your name" autocomplete="name" required>
           <label for="bf-email" class="sr-only">Your email</label>
@@ -195,14 +195,17 @@ if(k){var t=document.createElement("script");t.src="https://webfaery.love/mark.j
       var btn = document.getElementById('bf-submit');
       var note = document.getElementById('bf-note');
       if (!name || !email || !message) return;
+      var form = e.target, proof = window.wfPerson ? wfPerson.proof(form) : {};
+      if (!proof) { note.textContent = 'Please tick the box to show you are a person, then send.'; note.style.color = '#c0392b'; return; }
       btn.textContent = 'Sending...';
       btn.disabled = true;
       note.textContent = '';
       fetch('https://bookings.gardenfaery.love/api/webfaery/contact/garden-faery', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ kind: 'contact', name: name, email: email, phone: '', message: '[Booking request] ' + message })
+        body: JSON.stringify(Object.assign(proof, { kind: 'contact', name: name, email: email, phone: '', message: '[Booking request] ' + message }))
       }).then(function(r) {
+        if (window.wfPerson) wfPerson.again(form);
         if (!r.ok) throw new Error('Server error');
         return r.json();
       }).then(function(data) {
@@ -223,6 +226,7 @@ if(k){var t=document.createElement("script");t.src="https://webfaery.love/mark.j
       });
     }
   </script>
+  <script src="person-check.js?v=1" defer></script>
   <script src="https://bookings.gardenfaery.love/pop/pop.js?v=1" defer></script>
 </body>
 </html>
